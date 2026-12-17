@@ -158,7 +158,9 @@ while True:
     # Metallic walls
     x_metallic = round(nx / 7) * ds
     if metallic == 1:
-        mask_metallic = (y == y_height - core_radius) or (y == y_height + core_radius)
+        # Grid rows nearest to the two walls of the core
+        mask_metallic = (np.abs(y - (y_height - core_radius)) <= ds / 2) | \
+                        (np.abs(y - (y_height + core_radius)) <= ds / 2)
 
     elif metallic == 2:
         mask_metallic = (y >= y_height + cladding_radius) & (x == x_metallic) | \

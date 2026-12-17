@@ -10,6 +10,11 @@ transmittance, in blue.
 Run: python total_internal_reflection.py
 It runs one simulation per angle, and for each angle it prints the simulated and
 the theoretical ratio.
+
+Limitation: the incident energy is measured only up to the height that the
+interface reaches. At 80 degrees only the bottom edge of the plane wave is below
+that height, and at 85 degrees none of it is, so the ratio is not meaningful at
+those two angles (at 85 degrees it exceeds 1).
 """
 import numpy as np
 import matplotlib.pyplot as plt
@@ -270,7 +275,7 @@ def transmittance(theta):
     return num / den
 
 
-angles = [60, 10, 20, 30, 40, 50, 55, 58, 60, 63, 70, 80, 85]
+angles = [1, 10, 20, 30, 40, 50, 55, 58, 60, 63, 70, 80, 85]
 energies_ratio = []
 theoretical_ratio = []
 for angle in angles:
